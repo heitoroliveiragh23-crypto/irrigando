@@ -1,0 +1,167 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background-color: #00b84d;
+    color: white;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+}
+
+.logo-container {
+    position: absolute; 
+    top: 24px;
+    left: 24px;
+    z-index: 2;
+    display: none;
+}
+
+.brand-logo {
+    display: block;
+    max-width: 180px;
+    height: auto;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 24px;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: #f4f7f2;
+}
+
+.form-card {
+    width: min(100%, 380px);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    padding: 32px 28px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(14px);
+}
+
+form {
+    margin: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #f3f8f0;
+    line-height: 1.5;
+}
+
+.field-group {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #1b1b1b;
+    font-size: 0.98rem;
+}
+
+button {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #29a52d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #1d8a26;
+}
+
+/* Media queries para responsividade mobile */
+@media (max-width: 768px) {
+    .page-wrapper {
+        padding: 16px;
+    }
+
+    .logo-container {
+        top: 16px;
+        left: 16px;
+    }
+
+    .brand-logo {
+        max-width: 120px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .form-card {
+        padding: 24px 20px;
+        width: 100%;
+        max-width: 360px;
+    }
+
+    input {
+        padding: 14px 16px;
+        font-size: 1rem;
+    }
+
+    button {
+        padding: 16px 18px;
+        font-size: 1.1rem;
+    }
+
+    label {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-wrapper {
+        padding: 12px;
+    }
+
+    .logo-container {
+        top: 12px;
+        left: 12px;
+    }
+
+    .brand-logo {
+        max-width: 100px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+    }
+
+    .form-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .field-group {
+        margin-bottom: 16px;
+    }
+
+    input, button {
+        min-height: 44px; /* Touch-friendly */
+    }
+}

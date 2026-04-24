@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Graxeta</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="logo-container">
+            <img src="damata-logo.png" alt="Da Mata" class="brand-logo">
+        </div>
+
+        <div class="form-card">
+            <h1>GRAXETA</h1>
+            <form id="loginForm">
+                <div class="field-group">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="matricula">Matrícula (CS):</label>
+                    <input type="number" id="matricula" required min="0" max="99999" oninput="if(this.value.length>5) this.value=this.value.slice(0,5)">
+                </div>
+
+                <div class="field-group">
+                    <label for="frente">Frente:</label>
+                    <input type="number" id="frente" required min="0" max="99" oninput="if(this.value.length>2) this.value=this.value.slice(0,2)">
+                </div>
+
+                <div class="field-group">
+                    <label for="frota">Frota Eletro / Motobomba:</label>
+                    <input type="number" id="frota" required min="0" max="99999" oninput="if(this.value.length>5) this.value=this.value.slice(0,5)">
+                </div>
+
+                <div class="field-group">
+                    <label for="observacao">Observação:</label>
+                    <input type="text" id="observacao">
+                </div>
+
+                <button type="submit">Enviar para WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const matricula = document.getElementById('matricula').value;
+            const frota = document.getElementById('frota').value;
+            const frente = document.getElementById('frente').value;
+            const observacao = document.getElementById('observacao').value;
+            
+            if (matricula.length > 5 || frota.length > 5 || frente.length > 2) {
+                alert('Verifique os campos:\n- Matrícula e Frota: até 5 dígitos\n- Frente: até 2 dígitos');
+                return;
+            }
+            
+            // Formatar as informações como lista
+            let message = `Informações de Login:\n☺ *Nome:* ${nome}\n🆔 *Matricula(CS):* ${matricula}\n🚛 *Frota:* ${frota}\n🔢 *Frente:* ${frente}`;
+            if (observacao) {
+                message += `\n📝 *Observação:* ${observacao}`;
+            }
+            message += `\n✅ *Graxeta verificada*\n🕒 *Horário:* ${new Date().toLocaleString()}`;
+            
+            // Número do WhatsApp (substitua pelo número desejado, incluindo código do país sem +)
+            const whatsappNumber = '5518991612618'; // Número cadastrado
+            
+            // Criar URL do WhatsApp
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Enviar direto para o WhatsApp na mesma aba
+            window.location.href = whatsappUrl;
+        });
+    </script>
+</body>
+</html>
